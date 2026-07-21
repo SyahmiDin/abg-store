@@ -85,7 +85,7 @@ img { max-width: 100%; display: block; }
 .chip { display: inline-flex; align-items: center; min-height: 38px; padding: 0 15px; border-radius: 999px; background: white; border: 1px solid var(--line); font-weight: 700; color: var(--muted); white-space: nowrap; }
 .chip.active, .chip:hover { background: var(--primary); border-color: var(--primary); color: white; }
 
-.product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.8vw, 24px); }
+.product-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 1.8vw, 24px); }
 .product-card { min-width: 0; background: white; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease; }
 .product-card:hover { transform: translateY(-4px); border-color: #d8d0e8; box-shadow: var(--shadow); }
 .product-image-wrap { aspect-ratio: 1 / 1; position: relative; overflow: hidden; background: var(--primary-50); }

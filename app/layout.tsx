@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
+import { Scada } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+
+const scada = Scada({
+  weight: "400",
+  subsets: ["latin"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: { default: "Al Bayan Commerce", template: "%s | Al Bayan Commerce" },
@@ -12,7 +19,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ms">
-      <body>
+      <body className={`${scada.className} min-h-full flex flex-col`}>
         <div className="site-shell">
           <Header />
           <main className="site-main">{children}</main>
