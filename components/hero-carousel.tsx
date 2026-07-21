@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 
 const slides = [
   {
-    image: "/images/promos/promo-main.svg",
+    image: "/images/products/books/Haji-Mabrur-Impianku-scaled.png",
     eyebrow: "Promosi Al Bayan",
     title: "Bacaan bermakna, pilihan untuk seisi keluarga",
     description: "Temui koleksi buku Islam dan produk makanan Al Bayan dalam satu platform yang mudah digunakan.",
@@ -13,7 +13,7 @@ const slides = [
     label: "Lihat koleksi buku",
   },
   {
-    image: "/images/promos/promo-sambal.svg",
+    image: "/images/products/sambal/sambal-volcano.webp",
     eyebrow: "Pilihan Makanan",
     title: "Sambal Pedas Manja dan Volcano kini tersedia",
     description: "Dua tahap rasa untuk melengkapkan hidangan harian anda.",
