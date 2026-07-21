@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Sambal PEDAS MANJA">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe5d6"/><stop offset="1" stop-color="#fff7ef"/></linearGradient></defs>
+<rect width="800" height="800" fill="url(#g)"/>
+<ellipse cx="400" cy="670" rx="210" ry="34" fill="#5b1320" opacity=".12"/>
+<rect x="235" y="180" width="330" height="430" rx="58" fill="#faf6ef" stroke="#b82e42" stroke-width="10"/>
+<rect x="260" y="115" width="280" height="105" rx="30" fill="#b82e42"/>
+<rect x="275" y="285" width="250" height="210" rx="24" fill="#b82e42"/>
+<path d="M330 420c40-120 100-105 140-10-38 55-101 65-140 10Z" fill="#ff9c42"/>
+<path d="M370 414c20-62 55-56 75-6-22 30-53 35-75 6Z" fill="#ffe37e"/>
+<text x="400" y="335" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#fff">SAMBAL</text>
+<text x="400" y="530" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="900" fill="#b82e42">PEDAS MANJA</text>
+<text x="400" y="566" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#b82e42" opacity=".68">MILD HEAT</text>
+</svg>

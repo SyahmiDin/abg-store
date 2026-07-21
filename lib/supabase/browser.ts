@@ -1,0 +1,11 @@
+import { createBrowserClient } from "@supabase/ssr";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
+
+export function createBrowserSupabase() {
+  if (!isSupabaseConfigured) return null;
+
+  return createBrowserClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
+  );
+}
