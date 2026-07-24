@@ -1,17 +1,107 @@
-import type { Product, Store } from "@/lib/types";
+import type { Brand, Organization, Product, Store } from "@/lib/types";
 
-export const demoStore: Store = {
-  id: "demo-store",
-  owner_id: null,
-  name: "Kedai Al Bayan",
-  slug: "kedai-al-bayan",
-  description: "Koleksi buku dan makanan pilihan Al Bayan.",
-  logo_url: "/images/promos/store-logo.svg",
-  banner_url: "/images/promos/promo-books.svg",
-  status: "active",
-  created_at: new Date(0).toISOString(),
-  updated_at: new Date(0).toISOString(),
-};
+const epoch = new Date(0).toISOString();
+
+export const demoOrganizations: Organization[] = [
+  {
+    id: "demo-org-babad",
+    legal_name: "Baba D Sdn. Bhd.",
+    registration_number: null,
+    slug: "baba-d-sdn-bhd",
+    email: null,
+    phone: null,
+    logo_url: "/images/promos/store-logo.svg",
+    status: "active",
+    created_at: epoch,
+    updated_at: epoch,
+  },
+  {
+    id: "demo-org-abg",
+    legal_name: "Al Bayan Global Sdn. Bhd.",
+    registration_number: null,
+    slug: "al-bayan-global-sdn-bhd",
+    email: null,
+    phone: null,
+    logo_url: "/images/promos/store-logo.svg",
+    status: "active",
+    created_at: epoch,
+    updated_at: epoch,
+  },
+];
+
+export const demoBrands: Brand[] = [
+  {
+    id: "demo-brand-babad",
+    organization_id: demoOrganizations[0].id,
+    name: "Baba D",
+    slug: "baba-d",
+    description: "Produk makanan dan sambal pilihan Baba D.",
+    logo_url: "/images/promos/store-logo.svg",
+    banner_url: "/images/promos/promo-sambal.svg",
+    status: "active",
+    created_at: epoch,
+    updated_at: epoch,
+    organization: {
+      id: demoOrganizations[0].id,
+      legal_name: demoOrganizations[0].legal_name,
+      slug: demoOrganizations[0].slug,
+    },
+  },
+  {
+    id: "demo-brand-abg",
+    organization_id: demoOrganizations[1].id,
+    name: "Al Bayan Global",
+    slug: "al-bayan-global",
+    description: "Koleksi buku Islam terbitan Al Bayan Global.",
+    logo_url: "/images/promos/store-logo.svg",
+    banner_url: "/images/promos/promo-books.svg",
+    status: "active",
+    created_at: epoch,
+    updated_at: epoch,
+    organization: {
+      id: demoOrganizations[1].id,
+      legal_name: demoOrganizations[1].legal_name,
+      slug: demoOrganizations[1].slug,
+    },
+  },
+];
+
+export const demoStores: Store[] = [
+  {
+    id: "demo-store-babad",
+    owner_id: null,
+    organization_id: demoOrganizations[0].id,
+    brand_id: demoBrands[0].id,
+    name: "Baba D Official Store",
+    slug: "babad",
+    description: "Produk makanan dan sambal pilihan Baba D.",
+    logo_url: "/images/promos/store-logo.svg",
+    banner_url: "/images/promos/promo-sambal.svg",
+    status: "active",
+    created_at: epoch,
+    updated_at: epoch,
+    organization: demoBrands[0].organization,
+    brand: { id: demoBrands[0].id, name: demoBrands[0].name, slug: demoBrands[0].slug },
+  },
+  {
+    id: "demo-store-abg",
+    owner_id: null,
+    organization_id: demoOrganizations[1].id,
+    brand_id: demoBrands[1].id,
+    name: "Al Bayan Global Official Store",
+    slug: "abg",
+    description: "Koleksi buku Islam terbitan dan pilihan Al Bayan Global.",
+    logo_url: "/images/promos/store-logo.svg",
+    banner_url: "/images/promos/promo-books.svg",
+    status: "active",
+    created_at: epoch,
+    updated_at: epoch,
+    organization: demoBrands[1].organization,
+    brand: { id: demoBrands[1].id, name: demoBrands[1].name, slug: demoBrands[1].slug },
+  },
+];
+
+export const demoStore = demoStores[1];
 
 const books = [
   ["Kesucian Jalan Ketaatan", "kesucian-jalan-ketaatan"],
@@ -23,11 +113,21 @@ const books = [
   ["Zakat Kuharap BerkatMu", "zakat-kuharap-berkatmu"],
 ] as const;
 
+function relations(store: Store, brand: Brand, organization: Organization) {
+  return {
+    store: { id: store.id, name: store.name, slug: store.slug },
+    brand: { id: brand.id, name: brand.name, slug: brand.slug },
+    organization: { id: organization.id, legal_name: organization.legal_name, slug: organization.slug },
+  };
+}
+
 export const demoProducts: Product[] = [
   {
     id: "food-pedas-manja",
-    store_id: demoStore.id,
+    store_id: demoStores[0].id,
     seller_id: null,
+    organization_id: demoOrganizations[0].id,
+    brand_id: demoBrands[0].id,
     category_id: "food",
     name: "Sambal Pedas Manja",
     slug: "sambal-pedas-manja",
@@ -37,15 +137,17 @@ export const demoProducts: Product[] = [
     status: "active",
     is_featured: true,
     thumbnail_url: "/images/products/sambal-pedas-manja.svg",
-    created_at: new Date(0).toISOString(),
-    updated_at: new Date(0).toISOString(),
-    store: { id: demoStore.id, name: demoStore.name, slug: demoStore.slug },
+    created_at: epoch,
+    updated_at: epoch,
+    ...relations(demoStores[0], demoBrands[0], demoOrganizations[0]),
     category: { id: "food", name: "Makanan", slug: "food" },
   },
   {
     id: "food-volcano",
-    store_id: demoStore.id,
+    store_id: demoStores[0].id,
     seller_id: null,
+    organization_id: demoOrganizations[0].id,
+    brand_id: demoBrands[0].id,
     category_id: "food",
     name: "Sambal Volcano",
     slug: "sambal-volcano",
@@ -55,15 +157,17 @@ export const demoProducts: Product[] = [
     status: "active",
     is_featured: true,
     thumbnail_url: "/images/products/sambal-volcano.svg",
-    created_at: new Date(0).toISOString(),
-    updated_at: new Date(0).toISOString(),
-    store: { id: demoStore.id, name: demoStore.name, slug: demoStore.slug },
+    created_at: epoch,
+    updated_at: epoch,
+    ...relations(demoStores[0], demoBrands[0], demoOrganizations[0]),
     category: { id: "food", name: "Makanan", slug: "food" },
   },
   ...books.map(([name, slug], index): Product => ({
     id: `book-${index + 1}`,
-    store_id: demoStore.id,
+    store_id: demoStores[1].id,
     seller_id: null,
+    organization_id: demoOrganizations[1].id,
+    brand_id: demoBrands[1].id,
     category_id: "book",
     name,
     slug,
@@ -73,9 +177,9 @@ export const demoProducts: Product[] = [
     status: "active",
     is_featured: index < 2,
     thumbnail_url: `/images/products/${slug}.svg`,
-    created_at: new Date(0).toISOString(),
-    updated_at: new Date(0).toISOString(),
-    store: { id: demoStore.id, name: demoStore.name, slug: demoStore.slug },
+    created_at: epoch,
+    updated_at: epoch,
+    ...relations(demoStores[1], demoBrands[1], demoOrganizations[1]),
     category: { id: "book", name: "Buku", slug: "book" },
   })),
 ];

@@ -18,9 +18,12 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ pr
     const { data: cart } = await supabase.from("carts").select("id").eq("user_id", viewer.id).single();
     if (!cart) return jsonError("Troli tidak ditemui.", 404);
 
-    const { error } = await supabase.from("cart_items").update({ quantity }).eq("cart_id", cart.id).eq("product_id", productId);
+    const { data, error } = await supabase.rpc("set_cart_item_quantity", {
+      p_product_id: productId,
+      p_quantity: quantity,
+    });
     if (error) return jsonError(error.message, 400);
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true, item: data });
   } catch (error) {
     return handleRouteError(error);
   }

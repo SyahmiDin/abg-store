@@ -14,12 +14,14 @@ export function ProductCard({ product }: { product: Product }) {
         <LikeButton productId={product.id} initialLiked={Boolean(product.liked)} />
       </div>
       <div className="product-body">
-        <div className="product-meta">{product.category?.name ?? "Produk"} · {product.store?.name ?? "Kedai"}</div>
+        <div className="product-meta">
+          {product.category?.name ?? "Produk"} · {product.brand?.name ?? product.store?.name ?? "Jenama"}
+        </div>
         <Link href={`/products/${product.slug}`}><h3 className="product-name">{product.name}</h3></Link>
         <div className="product-price">{formatCurrency(product.price_cents)}</div>
         <div className="product-actions">
           <AddToCartButton productId={product.id} />
-          <Link className="icon-button" href={`/store/${product.store?.slug ?? ""}`} aria-label="Lihat kedai">›</Link>
+          <Link className="icon-button" href={`/brand/${product.brand?.slug ?? ""}`} aria-label="Lihat jenama">›</Link>
         </div>
       </div>
     </article>

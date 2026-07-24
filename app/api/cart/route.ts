@@ -12,7 +12,7 @@ export async function GET() {
 
   const { data, error } = await supabase
     .from("cart_items")
-    .select("quantity, product:products(*, store:stores(id,name,slug), category:categories(id,name,slug))")
+    .select("quantity, product:products(*, store:stores(id,name,slug), brand:brands(id,name,slug), organization:organizations(id,legal_name,slug), category:categories(id,name,slug))")
     .eq("cart_id", cart.id)
     .order("created_at", { ascending: false });
 
