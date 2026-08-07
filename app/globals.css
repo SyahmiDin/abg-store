@@ -480,3 +480,75 @@ th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spa
   color: var(--muted);
   font-size: 13px;
 }
+
+.payment-products {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #e6e1ef;
+}
+
+.payment-products-title {
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.payment-products-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.payment-product-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 16px;
+  border: 1px solid #e6e1ef;
+  border-radius: 12px;
+  background: #faf9fc;
+  text-align: left;
+}
+
+.payment-product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.payment-product-name {
+  color: #18121f;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.payment-product-quantity {
+  color: #71687b;
+  font-size: 13px;
+}
+
+.payment-product-total {
+  flex-shrink: 0;
+  color: #412986;
+  font-size: 14px;
+}
+
+.payment-products-empty {
+  margin: 0;
+  color: #71687b;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .payment-product-row {
+    align-items: flex-start;
+    padding: 12px;
+  }
+
+  .payment-product-total {
+    font-size: 13px;
+  }
+}
