@@ -552,3 +552,83 @@ th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spa
     font-size: 13px;
   }
 }
+
+.google-auth {
+  width: 100%;
+}
+
+.google-auth-button {
+  width: 100%;
+  min-height: 46px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 0 18px;
+
+  border: 1px solid #ddd8e7;
+  border-radius: 10px;
+
+  background: #fff;
+  color: #18121f;
+
+  font: inherit;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.google-auth-button:hover {
+  border-color: #412986;
+  background: #faf9fc;
+}
+
+.google-auth-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  margin: 20px 0;
+
+  color: #81798a;
+  font-size: 13px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+
+  flex: 1;
+  height: 1px;
+
+  background: #e7e2ed;
+}
+
+.auth-error {
+  margin-top: 10px;
+
+  color: #b42318;
+  font-size: 13px;
+  text-align: center;
+}
+
+.spin {
+  animation: auth-spin 0.8s linear infinite;
+}
+
+@keyframes auth-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,11 +1,20 @@
 import { createBrowserClient } from "@supabase/ssr";
-import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 export function createBrowserSupabase() {
-  if (!isSupabaseConfigured) return null;
+  const url =
+    process.env.NEXT_PUBLIC_SUPABASE_URL;
+
+  const key =
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+
+  if (!url || !key) {
+    throw new Error(
+      "Konfigurasi Supabase tidak lengkap.",
+    );
+  }
 
   return createBrowserClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
+    url,
+    key,
   );
 }

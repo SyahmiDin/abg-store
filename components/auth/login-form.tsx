@@ -58,8 +58,6 @@ export function LoginForm() {
     <div className="auth-card">
       <h1>{mode === "login" ? "Log masuk" : "Cipta akaun"}</h1>
       <p>Gunakan email atau akaun Google untuk mengakses troli, produk disukai dan profil anda.</p>
-      <button className="button" style={{ width: "100%" }} type="button" onClick={googleLogin} disabled={loading}>Teruskan dengan Google</button>
-      <div className="auth-divider">atau</div>
       <form className="form" onSubmit={submit}>
         {mode === "signup" && <div className="field"><label htmlFor="fullName">Nama penuh</label><input id="fullName" value={fullName} onChange={(e) => setFullName(e.target.value)} required minLength={2} /></div>}
         <div className="field"><label htmlFor="email">Email</label><input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" /></div>
